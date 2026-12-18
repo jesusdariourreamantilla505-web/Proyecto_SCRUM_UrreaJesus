@@ -12,7 +12,7 @@
 
 ## 2. Enlace al video de YouTube y enlace al tablero
 - **Video de sustentación (YouTube público):** [completar con enlace de YouTube]
-- **Tablero Kanban (Trello público):** [completar con enlace de Trello]
+- **Tablero Kanban (Trello público):** [https://trello.com/b/G8oof3pv/motor%C3%A1pido-sprint-1]
 
 ## 3. Cómo ejecutar el programa
 - **Requisitos:** Python 3.10+ (solo biblioteca estándar: `json`, `os`, `re`, `datetime`; sin internet, sin GUI y sin bases de datos externas).

@@ -11,7 +11,7 @@
 | Equipo de desarrollo (Dev) | Implementa el incremento en Python, la persistencia en `datos.json` y las pruebas de consola | Jesús Darío Urrea Mantilla (Dev) |
 
 ## 2. Enlace al video de YouTube y enlace al tablero
-- **Video de sustentación (YouTube público):** [completar con enlace de YouTube]
+- **Video de sustentación (YouTube público):** [https://youtu.be/vfaTCcg90aA?si=BvXBt4KqJFzpR-EJ]
 - **Tablero Kanban (Trello público):** [https://trello.com/b/G8oof3pv/motor%C3%A1pido-sprint-1]
 
 ## 3. Cómo ejecutar el programa

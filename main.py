@@ -17,14 +17,14 @@ def main():
 
     while True:
         print("\n🏍️ === MotoRápido ===")
-        print("1. Registrar cliente")
-        print("2. Registrar moto")
-        print("3. Abrir orden")
-        print("4. Consultar estado por placa")
-        print("5. Cambiar estado")
-        print("0. Salir")
+        print("1. 👤 Registrar cliente")
+        print("2. 🏍️ Registrar moto")
+        print("3. 🔧 Abrir orden")
+        print("4. 📋 Consultar estado por placa")
+        print("5. 🔄 Cambiar estado")
+        print("0. 💾 Salir")
 
-        op = input("Opción: ").strip()
+        op = input("👉 Opción: ").strip()
         if op == "1":
             registrar_cliente(datos)
         elif op == "2":

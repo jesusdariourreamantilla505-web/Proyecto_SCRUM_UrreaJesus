@@ -1,6 +1,6 @@
 from datetime import datetime
 from modulo_almacenamiento import ESTADOS, guardar
-from modulo_validaciones import pedir_numero, pedir_placa, pedir_texto
+from modulo_validacion import pedir_numero, pedir_placa, pedir_texto
 
 
 def buscar_cliente(datos, cedula):
@@ -25,12 +25,12 @@ def buscar_orden_abierta(datos, placa):
 
 
 def registrar_cliente(datos):
-    nombre = pedir_texto("Nombre: ")
-    cedula = pedir_numero("Cédula: ")
+    nombre = pedir_texto("👤 Nombre: ")
+    cedula = pedir_numero("🪪 Cédula: ")
     if buscar_cliente(datos, cedula):
         print("❌ Ya existe un cliente con esa cédula.")
         return
-    celular = pedir_numero("Celular: ")
+    celular = pedir_numero("📱 Celular: ")
 
     datos["clientes"].append(
         {"nombre": nombre, "cedula": cedula, "celular": celular}
@@ -40,19 +40,19 @@ def registrar_cliente(datos):
 
 
 def registrar_moto(datos):
-    cedula = pedir_numero("Cédula del cliente: ")
+    cedula = pedir_numero("🪪 Cédula del cliente: ")
     if not buscar_cliente(datos, cedula):
         print("❌ Primero registra al cliente.")
         return
 
-    placa = pedir_placa("Placa (ej. ABC12D): ")
+    placa = pedir_placa("🏍️ Placa (ej. ABC12D): ")
     if buscar_moto(datos, placa):
         print("❌ Esa placa ya está registrada.")
         return
 
-    marca = pedir_texto("Marca: ")
-    modelo = pedir_texto("Modelo: ")
-    km = int(pedir_numero("Kilometraje: "))
+    marca = pedir_texto("🏷️ Marca: ")
+    modelo = pedir_texto("📅 Modelo: ")
+    km = int(pedir_numero("🛣️ Kilometraje: "))
 
     datos["motos"].append(
         {
@@ -68,7 +68,7 @@ def registrar_moto(datos):
 
 
 def abrir_orden(datos):
-    placa = pedir_placa("Placa: ")
+    placa = pedir_placa("🏍️ Placa: ")
     if not buscar_moto(datos, placa):
         print("❌ Primero registra la moto.")
         return
@@ -76,13 +76,13 @@ def abrir_orden(datos):
     if buscar_orden_abierta(datos, placa):
         print("⚠️ Aviso: ya existe una orden abierta para esta moto.")
 
-    falla = pedir_texto("Falla: ")
+    falla = pedir_texto("📝 Falla: ")
     mecanicos = datos["mecanicos"]
     print("🛠️ Mecánicos:")
     for i, mec in enumerate(mecanicos, 1):
-        print(f"{i}. {mec['nombre']}")
+        print(f"  {i}. 🧑‍🔧 {mec['nombre']}")
 
-    opcion = int(pedir_numero("Elige mecánico: "))
+    opcion = int(pedir_numero("👉 Elige mecánico: "))
     if opcion < 1 or opcion > len(mecanicos):
         print("❌ Opción inválida.")
         return
@@ -104,7 +104,7 @@ def abrir_orden(datos):
 
 
 def consultar_estado(datos):
-    placa = pedir_placa("Placa a consultar: ")
+    placa = pedir_placa("🏍️ Placa a consultar: ")
     orden = buscar_orden_abierta(datos, placa)
     if not orden:
         print("ℹ️ No hay orden abierta para esa placa.")
@@ -118,20 +118,24 @@ def consultar_estado(datos):
 
 
 def cambiar_estado(datos):
-    placa = pedir_placa("Placa: ")
+    placa = pedir_placa("🏍️ Placa: ")
     orden = buscar_orden_abierta(datos, placa)
     if not orden:
         print("ℹ️ No hay orden abierta para esa placa.")
         return
 
     actual = orden["estado"]
+    if actual == "Entregada":
+        print("🏁 La orden ya está Entregada.")
+        return
+
     siguiente = ESTADOS[ESTADOS.index(actual) + 1]
 
     print(f"📌 Estado actual: {actual}")
     for i, est in enumerate(ESTADOS, 1):
-        print(f"{i}. {est}")
+        print(f"  {i}. {est}")
 
-    opcion = int(pedir_numero("Nuevo estado: "))
+    opcion = int(pedir_numero("👉 Nuevo estado: "))
     if opcion < 1 or opcion > len(ESTADOS):
         print("❌ Opción inválida.")
         return

@@ -33,7 +33,7 @@ def cargar(ruta=RUTA):
             datos = json.load(f)
     except (json.JSONDecodeError, OSError) as error:
         raise ErrorDatos(
-            f"No se pudo leer {os.path.basename(ruta)}."
+            f"⚠️ No se pudo leer {os.path.basename(ruta)}."
         ) from error
 
     for clave, valor in datos_iniciales().items():

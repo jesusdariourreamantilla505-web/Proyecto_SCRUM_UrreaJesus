@@ -3,6 +3,10 @@ from modulo_almacenamiento import ESTADOS, guardar
 from modulo_validacion import pedir_numero, pedir_placa, pedir_texto
 
 
+def _nombre_mecanico(mec):
+    return mec["nombre"] if isinstance(mec, dict) else str(mec)
+
+
 def buscar_cliente(datos, cedula):
     for cliente in datos["clientes"]:
         if cliente["cedula"] == cedula:
@@ -80,14 +84,14 @@ def abrir_orden(datos):
     mecanicos = datos["mecanicos"]
     print("🛠️ Mecánicos:")
     for i, mec in enumerate(mecanicos, 1):
-        print(f"  {i}. 🧑‍🔧 {mec['nombre']}")
+        print(f"  {i}. 🧑‍🔧 {_nombre_mecanico(mec)}")
 
     opcion = int(pedir_numero("👉 Elige mecánico: "))
     if opcion < 1 or opcion > len(mecanicos):
         print("❌ Opción inválida.")
         return
 
-    mecanico = mecanicos[opcion - 1]["nombre"]
+    mecanico = _nombre_mecanico(mecanicos[opcion - 1])
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     orden = {
